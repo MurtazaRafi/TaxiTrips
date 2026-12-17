@@ -50,11 +50,11 @@ Best setting of each model type:
 | Dummy | -0.002 | 0.002 | 7.62 |
 
 ## ✅ Conclusion
-Linear regression was chosen: it ties with the best MLP on R² and is simpler to explain.
-
-**Test set:** R² 0.844, MAE $0.93.
-
-The typical error is small, but R² is lower on the test set than in cross-validation. A few large errors, possibly from the high-fare, near-zero-distance trips, may explain this. This has not been verified.
+- Distance, trip duration and dropoff borough are the most important features.
+- Linear regression tied with the best MLP in cross-validation (R² 0.907) and was chosen because it is simpler to explain.
+- On the test set, the average error is low (about $0.93), but R² is lower (0.844), possibly because of a few large errors.
+- Limition: Actual distance and duration are unknown before a trip, so real predictions are likely less accurate.
+- Next step: check the taxi fare rules and investigate the high fares with little or no distance and time before deciding whether to remove them.
 
 ## ▶️ Run it
 ```bash
@@ -67,7 +67,3 @@ Run all cells in `notebooks/revised.ipynb` to create `models/taxi_model.pkl`, th
 ```bash
 streamlit run app.py
 ```
-
-## ⚠️ Limitations and next steps
-- Actual distance and duration are unknown before a trip. The app relies on your estimates, so real errors are likely larger.
-- Investigate the company's fare rules and the unusual high-fare trips.
