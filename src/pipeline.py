@@ -28,22 +28,8 @@ def get_model_zoo(random_state=42):
                          early_stopping=True, random_state=random_state))
     return models
 
-
-def evaluate_models(models, X_train, X_test, y_train, y_test):
-    rows = []
-    for name, model in models.items():
-        model.fit(X_train, y_train)
-        train_r2 = model.score(X_train, y_train)
-        test_r2 = model.score(X_test, y_test)
-        rows.append({
-            "model": name,
-            "train R2": train_r2,
-            "test R2": test_r2,
-            "gap (train - test)": train_r2 - test_r2,
-            "test MAE ($)": mean_absolute_error(y_test, model.predict(X_test)),
-        })
-    return pd.DataFrame(rows).sort_values("test R2", ascending=False).round(3)
-
+# Cross validation only on the training data, then evaluate on the test set once on the chosen model(Important!)
+# The cross validaiton is splitted on the training data only at first  
 def evaluate_models_KFold(models, X, y, n_splits=5, random_state=42):
     cv = KFold(n_splits=n_splits, shuffle=True, random_state=random_state)
     rows = []
@@ -55,9 +41,9 @@ def evaluate_models_KFold(models, X, y, n_splits=5, random_state=42):
         rows.append({
             "model": name,
             "train R2": train_r2,
-            "test R2": test_r2,
-            "test R2 std": s["test_r2"].std(),
-            "gap (train - test)": train_r2 - test_r2,
-            "test MAE ($)": -s["test_neg_mean_absolute_error"].mean(),
+            "val R2": test_r2,
+            "val R2 std": s["test_r2"].std(),
+            "gap (train - val)": train_r2 - test_r2,
+            "val MAE ($)": -s["test_neg_mean_absolute_error"].mean(),
         })
-    return pd.DataFrame(rows).sort_values("test R2", ascending=False).round(3)
+    return pd.DataFrame(rows).sort_values("val R2", ascending=False).round(3)
