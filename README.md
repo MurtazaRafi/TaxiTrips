@@ -51,10 +51,12 @@ Best setting of each model type:
 
 ## ✅ Conclusion
 - Distance, trip duration and dropoff borough are the most important features.
-- Linear regression tied with the best MLP in cross-validation (R² 0.907) and was chosen because it is simpler to explain.
-- On the test set, the average error is low (about $0.93), but R² is lower (0.844), possibly because of a few large errors.
-- Limition: Actual distance and duration are unknown before a trip, so real predictions are likely less accurate.
-- Next step: check the taxi fare rules and investigate the high fares with little or no distance and time before deciding whether to remove them.
+- In a 5-fold cross-validation, Linear regression tied with the best MLP in cross-validation (R2 0.907, average error about 0.91 USD)
+- Linear regression is saved as the final model: it is nearly as accurate as MLP, and simpler to explain than the top three models.
+- Limitation: actual distance and duration are unknown before a trip, so real predictions would rely on estimates and are likely less accurate.
+- The results are reasonable since "fare" is calculated by the distance (miles) and also travel time (time_delta), hence it is reasonable that linear regression gives best result.
+- The results show MAE is low while R2 is only around 0.84. It seems that few trips have large errors which brings R2 down. A future improvement could be to investigate how the taxi trip rules are and remove those few large fares with samll/zero trip distance and time.
+- A suggestion to avoid unhappy customers is to add some percentage of extra fare, so the price is not underestimated compared to the final price.
 
 ## ▶️ Run it
 ```bash
