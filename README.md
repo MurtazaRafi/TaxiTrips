@@ -58,7 +58,7 @@ Best setting of each model type:
 - The results show MAE is low while R2 is only around 0.84. It seems that few trips have large errors which brings R2 down. A future improvement could be to investigate how the taxi trip rules are and remove those few large fares with samll/zero trip distance and time.
 - A suggestion to avoid unhappy customers is to add some percentage of extra fare, so the price is not underestimated compared to the final price.
 
-## ▶️ Run it
+## ▶️ How to run it
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\Activate.ps1
