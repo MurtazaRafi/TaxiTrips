@@ -2,6 +2,12 @@
 
 Predict the fare of a taxi trip using EDA, feature engineering and several ML models. Includes a Streamlit app so you can try predictions live.
 
+## 🖼️ Preview
+
+| EDA: Fare vs. Distance | Model Leaderboard | Streamlit App |
+|---|---|---|
+| ![EDA: fare vs distance](images/eda_distance.png) | ![Model Leaderboard](images/leaderboard.png) | ![Streamlit App](images/app_screenshot.png) |
+
 ## 🔗 Quick links
 - 🌐 Live demo: https://taxi-trips.streamlit.app/
 - 📓 Notebook: [revised.ipynb](notebooks/revised.ipynb)
